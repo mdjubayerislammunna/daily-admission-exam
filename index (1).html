@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily University Admission Exam — 2026–27</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182230;--muted:#667085;--line:#e5e9f0;--brand:#3157d5;--soft:#eef2ff;--green:#16834a;--red:#c73535;--amber:#a96500}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif}
+header{background:#172554;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#c7d2fe;font-size:13px}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #1822300a}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+label{font-weight:600;font-size:14px}select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}
+select{min-width:220px}button{font:inherit;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-weight:600}
+.primary{background:var(--brand);color:white}.secondary{background:var(--soft);color:var(--brand)}.danger{background:#fff0f0;color:var(--red)}.ghost{background:#f2f4f7;color:#344054}
+button:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:13px}
+.timer{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand);background:var(--soft);padding:8px 14px;border-radius:12px}
+.timer.warn{color:var(--red);background:#fff0f0}.progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-top:12px}.progress>div{height:100%;background:var(--brand);width:0;transition:width .2s}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.qnum{font-weight:700;color:var(--brand)}.question{font-size:21px;line-height:1.6;margin:18px 0}
+.option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);padding:13px;border-radius:11px;margin:10px 0;cursor:pointer;line-height:1.5}.option:hover{border-color:#9aaef8;background:#fafbff}.option.selected{border:2px solid var(--brand);background:var(--soft);padding:12px}.option input{margin-top:5px;accent-color:var(--brand)}
+.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.navbtn{padding:8px 0;background:#f2f4f7;color:#344054}.navbtn.answered{background:#dcfce7;color:#166534}.navbtn.current{outline:2px solid var(--brand);outline-offset:1px}.navbtn.flag{background:#fff1cf;color:#8a5200}
+.hint{background:#fffbeb;border:1px solid #f5d98b;padding:13px;border-radius:10px;margin-top:12px;color:#704b00}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f8fafc;border:1px solid var(--line);padding:14px;border-radius:12px}.stat strong{display:block;font-size:25px}.stat span{font-size:13px;color:var(--muted)}
+.result-row{padding:13px 0;border-bottom:1px solid var(--line)}.correct{color:var(--green)}.wrong{color:var(--red)}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,monospace;font-size:12px}
+details summary{cursor:pointer;font-weight:700}.pill{font-size:12px;padding:4px 9px;border-radius:99px;background:#eef2ff;color:#3157d5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:800px){.exam-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:15px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Daily University Admission Exam</h1><p>বাংলাদেশ বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি · ২০২৬–২৭</p></div>
+ <span class="pill">Practice Exam</span>
+</header>
+<main class="wrap">
+<section id="setup" class="card">
+ <h2 style="margin-top:0">পরীক্ষা প্রস্তুতি</h2>
+ <p class="muted">বিশ্ববিদ্যালয় নির্বাচন করুন, প্রশ্ন যোগ করুন এবং পরীক্ষা শুরু করুন। প্রথমবার পরীক্ষাটি বোঝার জন্য নমুনা প্রশ্ন দেওয়া আছে। পূর্ণ ১০০ প্রশ্নের সেট JSON থেকে Import করতে পারবেন।</p>
+ <div class="row">
+  <div><label for="university">বিশ্ববিদ্যালয়</label><br><select id="university"><option>Rajshahi University (RU) — A Unit</option><option>Jahangirnagar University (JU) — B Unit</option><option>GST — B Unit</option><option>University of Chittagong (CU) — B Unit</option><option>Dhaka Central University (DCU) — Arts & Social Science Unit</option></select></div>
+  <div><label for="duration">সময়</label><br><select id="duration"><option value="60">৬০ মিনিট</option><option value="30">৩০ মিনিট (পরীক্ষামূলক)</option><option value="1">১ মিনিট (টাইমার পরীক্ষা)</option></select></div>
+  <div><label for="negative">প্রতি ভুল উত্তরে কর্তন</label><br><select id="negative"><option value="0">০ (কর্তন নেই)</option><option value="0.25">০.২৫</option><option value="0.20">০.২০</option><option value="0.33">১/৩</option></select></div>
+ </div>
+ <div class="row" style="margin-top:16px">
+  <button class="primary" id="startBtn">Start Exam</button>
+  <button class="secondary" id="sampleBtn">নমুনা প্রশ্ন পুনরায় লোড</button>
+ </div>
+ <p class="small muted">নমুনা প্রশ্নগুলো শুধু অ্যাপ পরীক্ষা করার জন্য; এগুলো অফিসিয়াল ভর্তি প্রশ্ন নয়। বাস্তব পরীক্ষার আগে যাচাইকৃত প্রশ্ন ও উত্তর Import করুন।</p>
+</section>
+
+<section id="exam" class="hidden">
+ <div class="card">
+  <div class="row between">
+   <div><strong id="examTitle">পরীক্ষা</strong><div class="small muted" id="examSub"></div></div>
+   <div class="timer" id="timer">60:00</div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="row between small muted" style="margin-top:7px"><span id="progressText">উত্তর দেওয়া ০ / ০</span><span id="questionCounter">প্রশ্ন ১</span></div>
+ </div>
+ <div class="exam-grid">
+  <section class="card">
+   <div class="qtop"><span class="qnum" id="qNumber">প্রশ্ন ১</span><button class="secondary" id="hintBtn">💡 Clue দেখুন</button></div>
+   <div class="question" id="qText"></div>
+   <div id="options"></div>
+   <div id="hintBox" class="hint hidden"></div>
+   <div class="row between" style="margin-top:20px">
+    <button class="ghost" id="prevBtn">← Previous</button>
+    <button class="primary" id="nextBtn">Next →</button>
+   </div>
+  </section>
+  <aside class="card">
+   <strong>প্রশ্ন নেভিগেশন</strong>
+   <p class="small muted">সবুজ = উত্তর দেওয়া · নীল বর্ডার = বর্তমান প্রশ্ন</p>
+   <div id="navGrid" class="navgrid"></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+   <div class="small">মোট প্রশ্ন: <strong id="totalCount">0</strong></div>
+   <div class="small">উত্তর দেওয়া: <strong id="answeredCount">0</strong></div>
+   <div class="small">বাকি: <strong id="remainingCount">0</strong></div>
+   <button class="primary" style="width:100%;margin-top:16px" id="submitBtn">Submit Exam</button>
+  </aside>
+ </div>
+</section>
+
+<section id="results" class="hidden">
+ <div class="card">
+  <h2 style="margin-top:0">পরীক্ষার ফলাফল</h2>
+  <div class="stats">
+   <div class="stat"><strong id="rCorrect" class="correct">0</strong><span>সঠিক উত্তর</span></div>
+   <div class="stat"><strong id="rWrong" class="wrong">0</strong><span>ভুল উত্তর</span></div>
+   <div class="stat"><strong id="rBlank">0</strong><span>উত্তর দিইনি</span></div>
+   <div class="stat"><strong id="rMarks">0</strong><span>প্রাপ্ত নম্বর</span></div>
+  </div>
+  <p id="resultMeta" class="muted"></p>
+  <div class="row"><button class="primary" id="retryBtn">আবার পরীক্ষা দিন</button><button class="secondary" id="exportBtn">ফলাফল JSON ডাউনলোড</button></div>
+ </div>
+ <div class="card"><h3>প্রশ্নভিত্তিক উত্তর ও ব্যাখ্যা</h3><div id="review"></div></div>
+</section>
+
+<section class="card">
+ <details>
+  <summary>প্রশ্ন Import করুন (JSON) — ১০০ প্রশ্নের সেট</summary>
+  <p class="small muted">প্রতিটি প্রশ্নে question, options (চারটি), answer (A/B/C/D), hint, explanation, subject এবং topic দিন। Import করলে বর্তমান নমুনা প্রশ্ন প্রতিস্থাপিত হবে।</p>
+  <textarea id="jsonInput" placeholder='[{"question":"বাংলাদেশের রাজধানী কোনটি?","options":{"A":"ঢাকা","B":"চট্টগ্রাম","C":"খুলনা","D":"রাজশাহী"},"answer":"A","hint":"দেশের প্রশাসনিক কেন্দ্রের কথা ভাবুন।","explanation":"ঢাকা বাংলাদেশের রাজধানী।","subject":"সাধারণ জ্ঞান","topic":"বাংলাদেশ"}]'></textarea>
+  <div class="row" style="margin-top:10px"><button class="secondary" id="importBtn">JSON Import</button><span id="importStatus" class="small muted"></span></div>
+ </details>
+</section>
+<footer>প্রথম সংস্করণ · আপনার উত্তর ও পরীক্ষার ইতিহাস এই ব্রাউজারে সংরক্ষিত হয়। Browser data মুছে ফেললে তা হারাতে পারে।</footer>
+</main>
+<script>
+const sampleQuestions = [
+ {question:"বাংলাদেশের রাজধানী কোনটি?",options:{A:"চট্টগ্রাম",B:"ঢাকা",C:"রাজশাহী",D:"খুলনা"},answer:"B",hint:"দেশের প্রশাসনিক কেন্দ্রের কথা ভাবুন।",explanation:"ঢাকা বাংলাদেশের রাজধানী।",subject:"সাধারণ জ্ঞান",topic:"বাংলাদেশ"},
+ {question:"‘সুশিক্ষিত’ শব্দে উপসর্গ কোনটি?",options:{A:"শিক্ষিত",B:"সু",C:"ইত",D:"শি"},answer:"B",hint:"মূল শব্দের আগে যুক্ত অংশটি খুঁজুন।",explanation:"‘সু’ উপসর্গটি ‘শিক্ষিত’ শব্দের আগে যুক্ত হয়েছে।",subject:"বাংলা",topic:"উপসর্গ"},
+ {question:"Choose the correct synonym of ‘Abundant’.",options:{A:"Scarce",B:"Rare",C:"Plentiful",D:"Little"},answer:"C",hint:"Think of a word meaning available in large quantity.",explanation:"Abundant means plentiful or available in large quantities.",subject:"English",topic:"Vocabulary"},
+ {question:"২ + ৩ × ৪ = কত?",options:{A:"২০",B:"১৪",C:"২৪",D:"১৮"},answer:"B",hint:"গুণ আগে, যোগ পরে করতে হয়।",explanation:"প্রথমে ৩ × ৪ = ১২; এরপর ২ + ১২ = ১৪।",subject:"গণিত",topic:"মৌলিক গণিত"},
+ {question:"বাংলাদেশের জাতীয় ফুল কোনটি?",options:{A:"গোলাপ",B:"শাপলা",C:"জবা",D:"বেলি"},answer:"B",hint:"এটি জলজ ফুল।",explanation:"শাপলা বাংলাদেশের জাতীয় ফুল।",subject:"সাধারণ জ্ঞান",topic:"বাংলাদেশ"},
+ {question:"Choose the correct sentence.",options:{A:"He go to school.",B:"He going school.",C:"He goes to school.",D:"He gone to school."},answer:"C",hint:"Third-person singular subject-এর present simple verb মনে করুন।",explanation:"He-এর সঙ্গে present simple tense-এ goes ব্যবহৃত হয়।",subject:"English",topic:"Grammar"},
+ {question:"‘অম্ল’ শব্দের বিপরীতার্থক শব্দ কোনটি?",options:{A:"তিক্ত",B:"মধুর",C:"ক্ষার",D:"লবণাক্ত"},answer:"C",hint:"রসায়নে অম্লের বিপরীত ধর্মের পদার্থটি ভাবুন।",explanation:"অম্লের বিপরীত হলো ক্ষার।",subject:"বাংলা",topic:"বিপরীতার্থক শব্দ"},
+ {question:"পৃথিবীর বৃহত্তম মহাসাগর কোনটি?",options:{A:"আটলান্টিক",B:"ভারত",C:"আর্কটিক",D:"প্রশান্ত"},answer:"D",hint:"এশিয়া ও আমেরিকার মাঝের বিশাল মহাসাগরটি।",explanation:"প্রশান্ত মহাসাগর পৃথিবীর বৃহত্তম মহাসাগর।",subject:"সাধারণ জ্ঞান",topic:"ভূগোল"},
+ {question:"If I ___ a bird, I would fly.",options:{A:"am",B:"was",C:"were",D:"be"},answer:"C",hint:"এটি unreal conditional-এর বাক্য।",explanation:"কল্পিত বা অবাস্তব পরিস্থিতিতে If I were ব্যবহার করা হয়।",subject:"English",topic:"Grammar"},
+ {question:"এক ডজন সমান কতটি?",options:{A:"১০",B:"১২",C:"১৪",D:"১৬"},answer:"B",hint:"এক ডজনের প্রচলিত সংখ্যা মনে করুন।",explanation:"এক ডজন = ১২টি।",subject:"গণিত",topic:"সংখ্যা"}
+];
+let questions=[...sampleQuestions], answers={}, current=0, seconds=3600, timerId=null, startedAt=0, submitted=false, lastResult=null;
+const $=id=>document.getElementById(id);
+function bn(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[+d])}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function save(){try{localStorage.setItem("admissionExamQuestions",JSON.stringify(questions));localStorage.setItem("admissionExamAnswers",JSON.stringify(answers));}catch(e){}}
+function loadSaved(){try{const q=JSON.parse(localStorage.getItem("admissionExamQuestions"));if(Array.isArray(q)&&q.length)questions=q;}catch(e){}}
+function startExam(){
+ if(!questions.length){alert("প্রথমে প্রশ্ন Import করুন।");return}
+ answers={};current=0;seconds=Number($("duration").value)*60;submitted=false;startedAt=Date.now();
+ hide("setup");hide("results");show("exam");
+ $("examTitle").textContent=$("university").value;$("examSub").textContent=questions.length+"টি প্রশ্ন · Practice Test";
+ $("totalCount").textContent=bn(questions.length);render();updateTimer();clearInterval(timerId);timerId=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timerId);submitExam(true)}},1000);
+}
+function updateTimer(){const m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("timer").classList.toggle("warn",seconds<=300)}
+function render(){
+ const q=questions[current];$("qNumber").textContent="প্রশ্ন "+bn(current+1);$("questionCounter").textContent="প্রশ্ন "+bn(current+1)+" / "+bn(questions.length);$("qText").textContent=q.question;
+ $("options").innerHTML="";["A","B","C","D"].forEach(k=>{const lab=document.createElement("label");lab.className="option"+(answers[current]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[current]===k;radio.addEventListener("change",()=>{answers[current]=k;save();render()});const txt=document.createElement("span");txt.textContent=k+". "+(q.options[k]??"");lab.append(radio,txt);$("options").append(lab)});
+ $("hintBox").textContent="💡 Clue: "+(q.hint||"এই প্রশ্নের জন্য কোনো Clue দেওয়া হয়নি।");hide("hintBox");
+ $("prevBtn").disabled=current===0;$("nextBtn").disabled=current===questions.length-1;
+ renderNav();updateCounts();
+}
+function renderNav(){const g=$("navGrid");g.innerHTML="";questions.forEach((q,i)=>{const b=document.createElement("button");b.className="navbtn"+(answers[i]?" answered":"")+(i===current?" current":"");b.textContent=i+1;b.addEventListener("click",()=>{current=i;render()});g.append(b)})}
+function updateCounts(){const n=Object.keys(answers).length;$("answeredCount").textContent=bn(n);$("remainingCount").textContent=bn(questions.length-n);$("progressText").textContent="উত্তর দেওয়া "+bn(n)+" / "+bn(questions.length);$("progressBar").style.width=(n/questions.length*100)+"%"}
+function submitExam(auto=false){if(submitted)return;if(!auto&&!confirm("আপনি কি পরীক্ষা জমা দিতে চান?"))return;submitted=true;clearInterval(timerId);const correct=questions.filter((q,i)=>answers[i]===q.answer).length;const wrong=questions.filter((q,i)=>answers[i]&&answers[i]!==q.answer).length;const blank=questions.length-correct-wrong;const neg=Number($("negative").value);const marks=correct-wrong*neg;lastResult={date:new Date().toISOString(),university:$("university").value,total:questions.length,correct,wrong,blank,negativeMarking:neg,marks:Number(marks.toFixed(2)),answers:{...answers},questions};
+ try{const hist=JSON.parse(localStorage.getItem("admissionExamHistory")||"[]");hist.push(lastResult);localStorage.setItem("admissionExamHistory",JSON.stringify(hist))}catch(e){}
+ hide("exam");show("results");$("rCorrect").textContent=bn(correct);$("rWrong").textContent=bn(wrong);$("rBlank").textContent=bn(blank);$("rMarks").textContent=bn(Number(marks.toFixed(2)));$("resultMeta").textContent=`${auto?"সময় শেষ হওয়ায় পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।":"পরীক্ষা জমা হয়েছে।"} মোট ${questions.length}টি প্রশ্ন · সঠিক উত্তরের হার ${Math.round(correct/questions.length*100)}%`;
+ $("review").innerHTML="";questions.forEach((q,i)=>{const chosen=answers[i]||"উত্তর দেওয়া হয়নি";const ok=answers[i]===q.answer;const d=document.createElement("div");d.className="result-row";const h=document.createElement("strong");h.textContent=`${i+1}. ${q.question}`;const p=document.createElement("p");p.className=ok?"correct":(answers[i]?"wrong":"muted");p.textContent=`আপনার উত্তর: ${chosen} · সঠিক উত্তর: ${q.answer} — ${q.options[q.answer]}`;const ex=document.createElement("div");ex.className="small muted";ex.textContent="ব্যাখ্যা: "+(q.explanation||"ব্যাখ্যা দেওয়া হয়নি।");d.append(h,p,ex);$("review").append(d)});
+}
+$("startBtn").addEventListener("click",startExam);$("sampleBtn").addEventListener("click",()=>{questions=[...sampleQuestions];save();alert("১০টি নমুনা প্রশ্ন লোড হয়েছে।")});
+$("hintBtn").addEventListener("click",()=>$("hintBox").classList.toggle("hidden"));$("prevBtn").addEventListener("click",()=>{if(current>0){current--;render()}});$("nextBtn").addEventListener("click",()=>{if(current<questions.length-1){current++;render()}});$("submitBtn").addEventListener("click",()=>submitExam(false));
+$("importBtn").addEventListener("click",()=>{try{const data=JSON.parse($("jsonInput").value);if(!Array.isArray(data)||!data.length)throw Error("JSON অবশ্যই প্রশ্নের Array হতে হবে।");data.forEach((q,i)=>{if(!q.question||!q.options||!["A","B","C","D"].every(k=>q.options[k]!==undefined)||!["A","B","C","D"].includes(q.answer))throw Error("প্রশ্ন "+(i+1)+"-এ question, চারটি options এবং সঠিক answer প্রয়োজন।")});questions=data;answers={};save();$("importStatus").textContent=data.length+"টি প্রশ্ন সফলভাবে Import হয়েছে।";}catch(e){$("importStatus").textContent="ত্রুটি: "+e.message}});
+$("retryBtn").addEventListener("click",()=>{hide("results");show("setup")});$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(lastResult,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="admission-exam-result.json";a.click();URL.revokeObjectURL(a.href)});
+loadSaved();
+</script>
+</body>
+</html>
